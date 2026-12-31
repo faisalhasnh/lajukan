@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Lajukan — Agensi Digital Marketing</title>
+<meta name="description" content="Lajukan membantu usaha kecil dan menengah ramai di media sosial, tepat sasaran di iklan, dan ditemukan di Google. Cek akun gratis." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --orange:#FF6B1A;
+    --orange-soft:#FF8A47;
+    --black:#0D0D0D;
+    --panel:#161616;
+    --panel-2:#1E1E1E;
+    --line:#2B2B2B;
+    --text:#F5F2EE;
+    --muted:#B8B2AA;
+    --wa:#25D366;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--black);color:var(--text);
+    font-family:"Public Sans",system-ui,sans-serif;
+    font-size:16px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Archivo",sans-serif;line-height:1.08;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  button,input,select,textarea{font:inherit}
+  button,select,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,13,13,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:16px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;background:var(--orange);
+    display:grid;place-items:center;flex:none;
+  }
+  .logo .dot{color:var(--orange)}
+  .nav nav{display:flex;gap:4px;margin-left:auto}
+  .nav nav a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;
+    padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav nav a:hover{color:var(--text);background:var(--panel-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--orange);color:#141414;font-weight:700;text-decoration:none;
+    padding:13px 24px;border-radius:12px;border:0;cursor:pointer;min-height:48px;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--orange-soft)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--orange);color:var(--orange)}
+  .btn.wa{background:var(--wa);color:#0B2B18}
+  .btn.wa:hover{background:#3BE07C}
+  .nav .btn{padding:10px 18px;min-height:44px}
+  .burger{
+    display:none;margin-left:auto;background:var(--panel-2);border:1px solid var(--line);
+    color:var(--text);border-radius:10px;width:44px;height:44px;cursor:pointer;
+    font-size:1.2rem;line-height:1;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 320px at 88% -10%,rgba(255,107,26,.22),transparent 65%),
+      radial-gradient(420px 260px at -10% 110%,rgba(255,107,26,.12),transparent 65%);
+  }
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(255,107,26,.5);color:var(--orange-soft);
+    font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+  h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;letter-spacing:-.02em}
+  h1 .hl{color:var(--orange)}
+  .lead{color:var(--muted);font-size:1.13rem;max-width:34rem;margin:20px 0 30px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+  .hero-note b{color:var(--text)}
+
+  .chart-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;
+  }
+  .chart-card .cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .chart-card h3{font-size:1rem;font-weight:800}
+  .chart-card .cc-sub{color:var(--muted);font-size:.85rem}
+  .chart-card .cc-big{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.2rem;color:var(--orange);line-height:1}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:20px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+  .bar{
+    width:100%;max-width:44px;border-radius:7px 7px 3px 3px;background:#3A3A3A;
+    height:0;transition:height 1s cubic-bezier(.22,1,.36,1);
+  }
+  .bar.hot{background:var(--orange)}
+  .bar-col span{font-size:.75rem;color:var(--muted);font-weight:600}
+  .bar-col b{font-size:.8rem}
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0}
+  .sec-head{max-width:40rem;margin-bottom:40px}
+  .kicker{color:var(--orange);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.015em}
+  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+  .alt{background:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* Layanan */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;
+    display:flex;flex-direction:column;
+  }
+  .card .ic{
+    width:52px;height:52px;border-radius:14px;background:rgba(255,107,26,.14);
+    display:grid;place-items:center;margin-bottom:18px;
+  }
+  .card h3{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+  .card p{color:var(--muted);margin:0 0 18px}
+  .card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .card li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+  .card li::before{
+    content:"";width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;
+    background:var(--orange);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/13px no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .card .from{margin-top:auto;padding-top:22px;color:var(--muted);font-size:.9rem}
+  .card .from b{color:var(--orange);font-family:"Archivo",sans-serif;font-size:1.15rem}
+
+  /* Hasil */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .stat .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.4rem;color:var(--orange);line-height:1}
+  .stat .lbl{color:var(--muted);margin-top:8px;font-size:.95rem}
+  .line-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .line-card h3{font-size:1.05rem;font-weight:800}
+  .line-card p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
+  .line-svg{width:100%;height:auto;display:block;margin-top:14px}
+
+  /* Karya */
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .work{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+  .poster{aspect-ratio:4/3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;overflow:hidden}
+  .poster::after{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    border:34px solid rgba(255,255,255,.14);top:-90px;right:-70px;
+  }
+  .poster .cat{
+    position:absolute;top:16px;left:16px;z-index:2;
+    background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px;
+  }
+  .poster .big{
+    position:relative;z-index:2;font-family:"Archivo",sans-serif;font-weight:900;
+    font-size:1.65rem;line-height:1.1;color:#fff;max-width:85%;
+  }
+  .poster .small{position:relative;z-index:2;color:rgba(255,255,255,.85);font-size:.88rem;margin-top:6px}
+  .p1{background:linear-gradient(140deg,#FF6B1A,#C2410C)}
+  .p2{background:linear-gradient(140deg,#1F2937,#000)}
+  .p3{background:linear-gradient(140deg,#7C2D12,#431407)}
+  .p4{background:linear-gradient(140deg,#B45309,#78350F)}
+  .p5{background:linear-gradient(140deg,#27272A,#09090B)}
+  .p6{background:linear-gradient(140deg,#EA580C,#7C2D12)}
+  .work .meta{padding:18px 20px 20px}
+  .work .meta h3{font-size:1.05rem;font-weight:800}
+  .work .meta p{color:var(--muted);margin:6px 0 0;font-size:.93rem}
+  .work .res{margin-top:12px;font-weight:700;color:var(--orange);font-size:.95rem}
+
+  /* Studi kasus */
+  .case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+  .case>*,.grid3>*,.works>*,.team>*,.stats>*,.form-grid>*{min-width:0}
+  .case-main{
+    background:var(--orange);color:#1A0E04;border-radius:18px;padding:32px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  }
+  .case-main .cat{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+  .case-main h3{font-size:1.9rem;font-weight:900;margin-top:10px}
+  .case-main p{margin:12px 0 0;font-weight:500}
+  .case-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .case-nums div{background:rgba(0,0,0,.12);border-radius:14px;padding:16px}
+  .case-nums .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.7rem;line-height:1}
+  .case-nums .l{font-size:.85rem;font-weight:600;margin-top:5px}
+  .case-rows{display:grid;gap:18px}
+  .case-row{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+  .case-row h3{font-size:1rem;font-weight:800;color:var(--orange);margin-bottom:8px}
+  .case-row p{margin:0;color:var(--muted)}
+  .case-row p b{color:var(--text)}
+
+  /* Paket */
+  .price-card{position:relative}
+  .price-card.featured{border-color:var(--orange);background:linear-gradient(180deg,rgba(255,107,26,.1),var(--panel) 55%)}
+  .badge{
+    position:absolute;top:-14px;right:22px;background:var(--orange);color:#141414;
+    font-weight:800;font-size:.78rem;padding:6px 14px;border-radius:999px;
+  }
+  .price{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.1rem;margin:6px 0 2px}
+  .price small{font-size:.95rem;color:var(--muted);font-family:"Public Sans",sans-serif;font-weight:600}
+  .price-card .btn{margin-top:24px;width:100%}
+
+  /* Tim */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .member{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:left}
+  .avatar{
+    width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:1.3rem;color:#141414;
+    background:var(--orange);margin-bottom:16px;
+  }
+  .member:nth-child(2) .avatar{background:#F5F2EE}
+  .member:nth-child(3) .avatar{background:#FFB27A}
+  .member:nth-child(4) .avatar{background:#3A3A3A;color:var(--text)}
+  .member h3{font-size:1.08rem;font-weight:800}
+  .member .role{color:var(--orange);font-weight:700;font-size:.88rem;margin-top:3px}
+  .member p{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+
+  /* Testimoni */
+  .quote{font-size:1.05rem;line-height:1.65}
+  .stars{color:var(--orange);letter-spacing:3px;font-size:1rem;margin-bottom:14px}
+  .who{display:flex;align-items:center;gap:12px;margin-top:20px}
+  .who .avatar{width:44px;height:44px;font-size:1rem;margin:0}
+  .who b{display:block;line-height:1.3}
+  .who span{color:var(--muted);font-size:.87rem}
+
+  /* Form */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .form-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .field{margin-bottom:18px}
+  label{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+  label .hint{color:var(--muted);font-weight:500}
+  input[type="text"],input[type="url"],select,textarea{
+    width:100%;background:var(--black);border:1.5px solid var(--line);border-radius:12px;
+    color:var(--text);padding:13px 15px;outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+  input.err,select.err{border-color:#F87171}
+  .err-msg{display:none;color:#F87171;font-size:.87rem;margin-top:6px;font-weight:600}
+  .err-msg.show{display:block}
+  .form-card .btn{width:100%}
+  .form-note{color:var(--muted);font-size:.87rem;text-align:center;margin:14px 0 0}
+  .steps{display:grid;gap:0;margin-top:8px}
+  .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .no{
+    width:38px;height:38px;flex:none;border-radius:50%;border:2px solid var(--orange);
+    color:var(--orange);font-family:"Archivo",sans-serif;font-weight:900;
+    display:grid;place-items:center;
+  }
+  .step h3{font-size:1.05rem;font-weight:800}
+  .step p{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+  .sent{
+    display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.45);
+    border-radius:14px;padding:16px 18px;margin-top:18px;font-weight:600;
+  }
+  .sent.show{display:block}
+
+  footer{border-top:1px solid var(--line);padding:48px 0 110px}
+  .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  .foot p{color:var(--muted);max-width:22rem;margin:12px 0 0}
+  .foot h4{font-family:"Archivo",sans-serif;margin:0 0 12px;font-size:1rem}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot ul a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:2px 0}
+  .foot ul a:hover{color:var(--orange)}
+  .copy{color:var(--muted);font-size:.88rem;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+
+  .wa-float{
+    position:fixed;right:18px;z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--wa);color:#0B2B18;font-weight:800;text-decoration:none;
+    padding:14px 20px;border-radius:999px;min-height:52px;
+    box-shadow:0 10px 28px rgba(0,0,0,.5);
+  }
+  .wa-float:hover{background:#3BE07C}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .grid3,.works{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .case,.form-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .nav nav{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      background:#111;border-bottom:1px solid var(--line);
+      flex-direction:column;padding:10px 16px 16px;
+    }
+    .nav nav.open{display:flex}
+    .nav nav a{padding:12px}
+    .nav .btn{display:none}
+    .burger{display:block}
+    section{padding:52px 0}
+    .hero{padding:44px 0 44px}
+    .grid3,.works,.team{grid-template-columns:1fr}
+    .cta-row .btn{flex:1}
+    .wa-float span{display:none}
+    .wa-float{padding:14px;border-radius:50%;width:56px;height:56px;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas" aria-label="Lajukan — kembali ke atas">
+      <span class="mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 17 14 7M8 6h7v7" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Lajukan<span class="dot">.</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Menu utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#karya">Karya</a>
+      <a href="#studi-kasus">Studi Kasus</a>
+      <a href="#paket">Paket</a>
+      <a href="#tim">Tim</a>
+    </nav>
+    <a class="btn" href="#cek-akun">Cek akun gratis</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- ===== Beranda / Hero ===== -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag"><i></i> Agensi Digital Marketing</span>
+        <h1>Akun ramai, chat masuk, <span class="hl">jualan jalan.</span></h1>
+        <p class="lead">Kami kelola media sosial, iklan, dan SEO usaha kamu dengan target yang jelas: lebih banyak chat WhatsApp dan pesanan, bukan sekadar like.</p>
+        <div class="cta-row">
+          <a class="btn" href="#cek-akun">Cek akun gratis</a>
+          <a class="btn ghost" href="#paket">Lihat paket</a>
+        </div>
+        <p class="hero-note">Tanpa komitmen. Hasil cek akun dikirim maksimal <b>2×24 jam</b> lewat WhatsApp.</p>
+      </div>
+
+      <div class="chart-card" aria-label="Grafik contoh pertumbuhan chat WhatsApp klien">
+        <div class="cc-head">
+          <div>
+            <h3>Chat WhatsApp masuk</h3>
+            <div class="cc-sub">Contoh klien kuliner, 8 minggu pertama</div>
+          </div>
+          <div class="cc-big">+212%</div>
+        </div>
+        <div class="bars" id="bars">
+          <div class="bar-col"><b>18</b><div class="bar" data-h="20"></div><span>M1</span></div>
+          <div class="bar-col"><b>22</b><div class="bar" data-h="27"></div><span>M2</span></div>
+          <div class="bar-col"><b>25</b><div class="bar" data-h="33"></div><span>M3</span></div>
+          <div class="bar-col"><b>31</b><div class="bar" data-h="44"></div><span>M4</span></div>
+          <div class="bar-col"><b>38</b><div class="bar" data-h="57"></div><span>M5</span></div>
+          <div class="bar-col"><b>44</b><div class="bar" data-h="69"></div><span>M6</span></div>
+          <div class="bar-col"><b>51</b><div class="bar hot" data-h="84"></div><span>M7</span></div>
+          <div class="bar-col"><b>56</b><div class="bar hot" data-h="96"></div><span>M8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Layanan ===== -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Layanan</div>
+        <h2>Tiga layanan, satu tujuan: pembeli datang.</h2>
+        <p>Ambil satu atau gabungkan. Semua paket termasuk laporan bulanan yang gampang dibaca.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#FF6B1A" stroke="none"/></svg>
+          </div>
+          <h3>Kelola Media Sosial</h3>
+          <p>Akun aktif dan rapi tanpa kamu harus mikir konten tiap hari.</p>
+          <ul>
+            <li>Kalender konten sebulan penuh</li>
+            <li>Desain feed, story, dan sampul reels</li>
+            <li>Caption yang mengajak chat, bukan cuma info</li>
+            <li>Balas komentar &amp; DM jam kerja</li>
+          </ul>
+          <div class="from">Mulai <b>Rp1,5 jt</b>/bulan</div>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 2 6h2l-2-6 9 3V5L7 9H3z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg>
+          </div>
+          <h3>Iklan Meta, Google &amp; TikTok</h3>
+          <p>Iklan diarahkan ke orang yang memang berpotensi beli, lalu diuji sampai ketemu yang paling murah hasilnya.</p>
+          <ul>
+            <li>Riset audiens dan kata kunci</li>
+            <li>Uji beberapa versi iklan (A/B test)</li>
+            <li>Optimasi anggaran tiap minggu</li>
+            <li>Laporan biaya per chat &amp; per pesanan</li>
+          </ul>
+          <div class="from">Jasa mulai <b>Rp1 jt</b>/bulan <span aria-hidden="true">+</span> anggaran iklan</div>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>SEO &amp; Google Maps</h3>
+          <p>Supaya usaha kamu muncul saat orang mencari di Google dan Google Maps.</p>
+          <ul>
+            <li>Audit website dan kata kunci</li>
+            <li>Artikel yang menjawab pencarian pembeli</li>
+            <li>Google Business Profile rapi &amp; aktif</li>
+            <li>Strategi ulasan pelanggan</li>
+          </ul>
+          <div class="from">Mulai <b>Rp1,2 jt</b>/bulan</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Hasil kampanye ===== -->
+  <section class="alt" id="hasil">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Hasil Kampanye</div>
+        <h2>Angka yang kami kejar, bukan sekadar ramai.</h2>
+        <p>Ringkasan hasil klien aktif dalam 12 bulan terakhir. Ukuran keberhasilan kami sederhana: chat WhatsApp dan brief yang masuk.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num"><span data-count="48">48</span></div><div class="lbl">Usaha yang kami tangani</div></div>
+        <div class="stat"><div class="num"><span data-count="12600">12.600</span>+</div><div class="lbl">Chat WhatsApp dihasilkan</div></div>
+        <div class="stat"><div class="num">Rp<span data-count="4200">4.200</span></div><div class="lbl">Rata-rata biaya per chat dari iklan</div></div>
+        <div class="stat"><div class="num"><span data-count="87">87</span>%</div><div class="lbl">Klien lanjut setelah 3 bulan</div></div>
+      </div>
+      <div class="line-card">
+        <h3>Pertumbuhan chat masuk — rata-rata klien baru</h3>
+        <p>Chat WhatsApp per minggu, dari minggu pertama sampai minggu ke-12 pendampingan.</p>
+        <svg class="line-svg" viewBox="0 0 720 220" role="img" aria-label="Grafik garis: chat masuk naik dari 15 per minggu menjadi 74 per minggu dalam 12 minggu">
+          <g stroke="#2B2B2B" stroke-width="1">
+            <line x1="40" y1="30" x2="700" y2="30"/><line x1="40" y1="80" x2="700" y2="80"/>
+            <line x1="40" y1="130" x2="700" y2="130"/><line x1="40" y1="180" x2="700" y2="180"/>
+          </g>
+          <path d="M40,168 L100,158 L160,150 L220,138 L280,128 L340,112 L400,104 L460,92 L520,78 L580,64 L640,50 L700,38 L700,190 L40,190 Z" fill="rgba(255,107,26,.14)"/>
+          <polyline points="40,168 100,158 160,150 220,138 280,128 340,112 400,104 460,92 520,78 580,64 640,50 700,38" fill="none" stroke="#FF6B1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="168" r="5" fill="#0D0D0D" stroke="#FF6B1A" stroke-width="3"/>
+          <circle cx="700" cy="38" r="5" fill="#FF6B1A"/>
+          <text x="40" y="152" fill="#F5F2EE" font-size="14" font-weight="700">15/minggu</text>
+          <text x="612" y="26" fill="#FF8A47" font-size="14" font-weight="700">74/minggu</text>
+          <text x="40" y="212" fill="#B8B2AA" font-size="12">Minggu 1</text>
+          <text x="640" y="212" fill="#B8B2AA" font-size="12">Minggu 12</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Karya terbaik ===== -->
+  <section id="karya">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Karya Terbaik</div>
+        <h2>Enam pekerjaan yang paling kami banggakan.</h2>
+        <p>Dari kuliner sampai jasa lokal — polanya sama: konten jelas, iklan terarah, chat masuk.</p>
+      </div>
+      <div class="works">
+        <article class="work">
+          <div class="poster p1"><span class="cat">Kuliner</span><div class="big">Promo Bundling Akhir Pekan</div><div class="small">Dapur Laras — katering rumahan</div></div>
+          <div class="meta"><h3>Dapur Laras</h3><p>Konten reels masakan + iklan Meta radius 5 km dari dapur.</p><div class="res">Chat naik 212% dalam 8 minggu</div></div>
+        </article>
+        <article class="work">
+          <div class="poster p2"><span class="cat">Fashion</span><div class="big">Koleksi Baru, Stok Terbatas</div><div class="small">Arunika Wear — busana muslim</div></div>
+          <div class="meta"><h3>Arunika Wear</h3><p>TikTok Ads dengan video try-on 20 detik dan katalog WhatsApp.</p><div class="res">Biaya per pesanan turun 38%</div></div>
+        </article>
+        <article class="work">
+          <div class="poster p3"><span class="cat">Kopi</span><div class="big">Ngopi Pagi, Harga Pelajar</div><div class="small">Kopi Senja — kedai kopi</div></div>
+          <div class="meta"><h3>Kopi Senja</h3><p>Google Business Profile + konten harian jam promo.</p><div class="res">Tampil #1 “kedai kopi terdekat” di areanya</div></div>
+        </article>
+        <article class="work">
+          <div class="poster p4"><span class="cat">Jasa</span><div class="big">Servis AC Hari Ini Juga</div><div class="small">Dingin Cepat — servis AC</div></div>
+          <div class="meta"><h3>Dingin Cepat</h3><p>Google Ads kata kunci “servis AC terdekat” + halaman chat langsung.</p><div class="res">±40 chat/hari di musim panas</div></div>
+        </article>
+        <article class="work">
+          <div class="poster p5"><span class="cat">Kecantikan</span><div class="big">Treatment Pertama Diskon 30%</div><div class="small">Laras Beauty — klinik kecantikan</div></div>
+          <div class="meta"><h3>Laras Beauty</h3><p>Iklan Meta uji 6 versi kreatif, pemenangnya diskalakan.</p><div class="res">Reservasi baru 3× lipat sebulan</div></div>
+        </article>
+        <article class="work">
+          <div class="poster p6"><span class="cat">Properti</span><div class="big">KPR Ringan, DP Bisa Dicicil</div><div class="small">Griya Asri — perumahan subsidi</div></div>
+          <div class="meta"><h3>Griya Asri</h3><p>Artikel SEO + iklan formulir lead untuk calon pembeli rumah.</p><div class="res">120 lead berkualitas dalam 45 hari</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Studi kasus ===== -->
+  <section class="alt" id="studi-kasus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Studi Kasus</div>
+        <h2>Dapur Laras: dari sepi chat jadi antre pesanan.</h2>
+        <p>Katering rumahan dengan 800 pengikut dan pesanan yang datangnya tidak menentu.</p>
+      </div>
+      <div class="case">
+        <div class="case-main">
+          <div>
+            <div class="cat">Kuliner · 3 Bulan</div>
+            <h3>Anggaran kecil, hasil terukur.</h3>
+            <p>Tidak ada trik viral. Yang diubah: penawaran dibuat jelas, konten konsisten, iklan diarahkan ke orang sekitar dapur.</p>
+          </div>
+          <div class="case-nums">
+            <div><div class="n">18 → 56</div><div class="l">Chat WhatsApp per minggu</div></div>
+            <div><div class="n">Rp4.800</div><div class="l">Biaya rata-rata per chat</div></div>
+            <div><div class="n">+64%</div><div class="l">Omzet bulanan</div></div>
+            <div><div class="n">2,1×</div><div class="l">Balik modal iklan (ROAS)</div></div>
+          </div>
+        </div>
+        <div class="case-rows">
+          <div class="case-row">
+            <h3>Target</h3>
+            <p><b>50 chat WhatsApp per minggu</b> dalam 3 bulan, dengan biaya per chat di bawah Rp7.000 — angka yang masih masuk akal untuk margin katering.</p>
+          </div>
+          <div class="case-row">
+            <h3>Strategi</h3>
+            <p>Kalender konten 12 postingan/bulan (menu, proses masak, testimoni), reels promo bundling tiap akhir pekan, dan <b>iklan Meta radius 5 km</b> dengan tombol langsung ke WhatsApp. Tiga versi iklan diuji, yang termurah diteruskan.</p>
+          </div>
+          <div class="case-row">
+            <h3>Anggaran</h3>
+            <p>Iklan <b>Rp50.000/hari</b> (sekitar Rp1,5 jt/bulan) di luar jasa pengelolaan. Anggaran hanya dinaikkan setelah biaya per chat terbukti di bawah target selama dua minggu berturut-turut.</p>
+          </div>
+          <div class="case-row">
+            <h3>Hasil</h3>
+            <p>Chat naik dari 18 menjadi <b>56 per minggu</b> di minggu ke-8, biaya per chat rata-rata Rp4.800, dan omzet bulanan naik 64%. Klien lanjut ke paket tahunan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Paket ===== -->
+  <section id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Daftar Paket</div>
+        <h2>Harga jelas, tanpa biaya siluman.</h2>
+        <p>Semua paket bisa berhenti kapan saja dengan pemberitahuan 14 hari. Anggaran iklan dibayar terpisah langsung ke platform.</p>
+      </div>
+      <div class="grid3">
+        <article class="card price-card">
+          <h3>Pemula</h3>
+          <p>Buat usaha yang baru mulai serius di media sosial.</p>
+          <div class="price">Rp1,5 jt<small>/bulan</small></div>
+          <ul>
+            <li>12 konten/bulan (desain + caption)</li>
+            <li>Kalender konten &amp; jadwal posting</li>
+            <li>Google Business Profile dirapikan</li>
+            <li>Laporan bulanan sederhana</li>
+          </ul>
+          <a class="btn ghost" href="#cek-akun" data-paket="Pemula">Pilih Pemula</a>
+        </article>
+
+        <article class="card price-card featured">
+          <span class="badge">Paling dipilih</span>
+          <h3>Tumbuh</h3>
+          <p>Konten jalan, iklan jalan. Paket untuk yang mengejar chat masuk.</p>
+          <div class="price">Rp2,9 jt<small>/bulan</small></div>
+          <ul>
+            <li>20 konten/bulan + 4 reels</li>
+            <li>Iklan Meta/TikTok (riset, uji, optimasi)</li>
+            <li>Balas komentar &amp; DM jam kerja</li>
+            <li>Laporan biaya per chat tiap 2 minggu</li>
+          </ul>
+          <a class="btn" href="#cek-akun" data-paket="Tumbuh">Pilih Tumbuh</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>Maksimal</h3>
+          <p>Semua kanal digarap: medsos, iklan, dan SEO.</p>
+          <div class="price">Rp4,9 jt<small>/bulan</small></div>
+          <ul>
+            <li>Semua isi paket Tumbuh</li>
+            <li>Google Ads + 4 artikel SEO/bulan</li>
+            <li>Sesi strategi bulanan 1 jam</li>
+            <li>Prioritas revisi &amp; respons</li>
+          </ul>
+          <a class="btn ghost" href="#cek-akun" data-paket="Maksimal">Pilih Maksimal</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tim ===== -->
+  <section class="alt" id="tim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Profil Tim</div>
+        <h2>Kecil, fokus, dan bisa dihubungi langsung.</h2>
+        <p>Kamu akan kenal orang yang mengerjakan akunmu — bukan dilempar ke admin berganti-ganti.</p>
+      </div>
+      <div class="team">
+        <article class="member">
+          <div class="avatar" aria-hidden="true">RP</div>
+          <h3>Raka Pradana</h3>
+          <div class="role">Strategi &amp; Iklan</div>
+          <p>6 tahun mengelola iklan UMKM. Pegang riset audiens, uji iklan, dan angka biaya per chat.</p>
+        </article>
+        <article class="member">
+          <div class="avatar" aria-hidden="true">SM</div>
+          <h3>Sinta Maharani</h3>
+          <div class="role">Konten &amp; Media Sosial</div>
+          <p>Menyusun kalender konten dan caption. Spesialisasi kuliner dan fashion lokal.</p>
+        </article>
+        <article class="member">
+          <div class="avatar" aria-hidden="true">DA</div>
+          <h3>Dimas Ardiansyah</h3>
+          <div class="role">Desain &amp; Video</div>
+          <p>Desain feed dan reels pendek. Prinsipnya: terbaca dalam 2 detik pertama.</p>
+        </article>
+        <article class="member">
+          <div class="avatar" aria-hidden="true">NL</div>
+          <h3>Nadia Larasati</h3>
+          <div class="role">SEO &amp; Google Maps</div>
+          <p>Audit, artikel, dan Google Business Profile. Membuat usaha ditemukan orang sekitar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimoni ===== -->
+  <section id="testimoni">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Testimoni</div>
+        <h2>Kata pemilik usaha yang kami dampingi.</h2>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="stars" aria-label="Bintang 5 dari 5">★★★★★</div>
+          <p class="quote">“Dulu posting kalau sempat. Sekarang konten jalan terus dan chat pesanan masuk tiap hari. Laporan bulanannya juga gampang saya pahami.”</p>
+          <div class="who"><div class="avatar" aria-hidden="true">DL</div><div><b>Bu Laras</b><span>Pemilik Dapur Laras</span></div></div>
+        </article>
+        <article class="card">
+          <div class="stars" aria-label="Bintang 5 dari 5">★★★★★</div>
+          <p class="quote">“Biaya iklan saya turun, pesanan justru naik. Mereka berani bilang iklan mana yang tidak bekerja dan langsung menggantinya.”</p>
+          <div class="who"><div class="avatar" aria-hidden="true">AW</div><div><b>Arunika</b><span>Owner Arunika Wear</span></div></div>
+        </article>
+        <article class="card">
+          <div class="stars" aria-label="Bintang 5 dari 5">★★★★★</div>
+          <p class="quote">“Kedai kami sekarang muncul paling atas di Google Maps area sini. Pelanggan baru bilang nemu kami dari Google.”</p>
+          <div class="who"><div class="avatar" aria-hidden="true">KS</div><div><b>Pak Senja</b><span>Pemilik Kopi Senja</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Formulir cek akun ===== -->
+  <section class="alt" id="cek-akun">
+    <div class="wrap form-grid">
+      <div>
+        <div class="kicker">Cek Akun Gratis</div>
+        <h2>Kirim akunmu, kami bedah tanpa biaya.</h2>
+        <p style="color:var(--muted);margin:14px 0 0;max-width:30rem">Isi tiga kolom ini. Brief kamu langsung terkirim ke WhatsApp kami, dan hasil ceknya kami balas maksimal 2×24 jam.</p>
+        <div class="steps">
+          <div class="step"><div class="no">1</div><div><h3>Kami lihat akunmu</h3><p>Profil, konten terakhir, dan cara kamu mengajak orang membeli.</p></div></div>
+          <div class="step"><div class="no">2</div><div><h3>Kami kirim temuan</h3><p>Tiga hal yang paling menghambat chat masuk, plus cara memperbaikinya.</p></div></div>
+          <div class="step"><div class="no">3</div><div><h3>Kamu putuskan</h3><p>Kerjakan sendiri boleh, minta kami kerjakan juga boleh. Tanpa paksaan.</p></div></div>
+        </div>
+      </div>
+
+      <form class="form-card" id="cekForm" novalidate>
+        <div class="field">
+          <label for="namaUsaha">Nama usaha</label>
+          <input type="text" id="namaUsaha" name="namaUsaha" placeholder="Contoh: Dapur Laras" autocomplete="organization" />
+          <div class="err-msg" id="errNama">Isi nama usahanya dulu ya.</div>
+        </div>
+        <div class="field">
+          <label for="linkMedsos">Link media sosial <span class="hint">(Instagram / TikTok / Facebook)</span></label>
+          <input type="url" id="linkMedsos" name="linkMedsos" placeholder="https://instagram.com/namausaha" inputmode="url" />
+          <div class="err-msg" id="errLink">Masukkan link akun yang bisa kami buka.</div>
+        </div>
+        <div class="field">
+          <label for="target">Target utama kamu</label>
+          <select id="target" name="target">
+            <option value="">Pilih target…</option>
+            <option value="Lebih banyak chat WhatsApp">Lebih banyak chat WhatsApp</option>
+            <option value="Lebih banyak pesanan/penjualan">Lebih banyak pesanan / penjualan</option>
+            <option value="Akun lebih ramai dan rapi">Akun lebih ramai dan rapi</option>
+            <option value="Muncul di Google & Google Maps">Muncul di Google &amp; Google Maps</option>
+            <option value="Iklan yang lebih hemat">Iklan yang lebih hemat</option>
+          </select>
+          <div class="err-msg" id="errTarget">Pilih satu target utama.</div>
+        </div>
+        <div class="field">
+          <label for="paket">Paket yang dilirik <span class="hint">(boleh kosong)</span></label>
+          <select id="paket" name="paket">
+            <option value="">Belum tahu, minta saran</option>
+            <option value="Pemula (Rp1,5 jt/bulan)">Pemula — Rp1,5 jt/bulan</option>
+            <option value="Tumbuh (Rp2,9 jt/bulan)">Tumbuh — Rp2,9 jt/bulan</option>
+            <option value="Maksimal (Rp4,9 jt/bulan)">Maksimal — Rp4,9 jt/bulan</option>
+          </select>
+        </div>
+        <button class="btn wa" type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Kirim brief via WhatsApp
+        </button>
+        <p class="form-note">Tombol ini membuka WhatsApp dengan brief yang sudah terisi. Tinggal tekan kirim.</p>
+        <div class="sent" id="sentBox" role="status">Brief siap terkirim. Kalau WhatsApp tidak terbuka, chat kami langsung di <b>+62 812-3456-7890</b>.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#atas" aria-label="Lajukan — kembali ke atas">
+          <span class="mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 17 14 7M8 6h7v7" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Lajukan<span class="dot">.</span></span>
+        </a>
+        <p>Agensi digital marketing untuk usaha kecil dan menengah. Konten rapi, iklan terarah, chat masuk.</p>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#layanan">Kelola Media Sosial</a></li>
+          <li><a href="#layanan">Iklan Meta, Google &amp; TikTok</a></li>
+          <li><a href="#layanan">SEO &amp; Google Maps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#karya">Karya Terbaik</a></li>
+          <li><a href="#studi-kasus">Studi Kasus</a></li>
+          <li><a href="#paket">Daftar Paket</a></li>
+          <li><a href="#tim">Profil Tim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="https://wa.me/6281234567890?text=Halo%20Lajukan%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener">WhatsApp +62 812-3456-7890</a></li>
+          <li><a href="#cek-akun">Cek akun gratis</a></li>
+          <li><a href="#atas">Senin–Sabtu, 09.00–17.00 WIB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 Lajukan. Dibuat untuk usaha yang mau bergerak lebih cepat.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6281234567890?text=Halo%20Lajukan%2C%20saya%20mau%20cek%20akun%20gratis." target="_blank" rel="noopener" aria-label="Chat WhatsApp Lajukan">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var WA_NUMBER = "6281234567890";
+
+  /* Menu ponsel */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  });
+  menu.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* Grafik batang hero */
+  var bars = document.querySelectorAll("#bars .bar");
+  function growBars(){
+    bars.forEach(function(b, i){
+      setTimeout(function(){ b.style.height = b.getAttribute("data-h") + "%"; }, i * 90);
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { growBars(); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(document.getElementById("bars"));
+  } else { growBars(); }
+
+  /* Angka hasil: hitung naik saat terlihat */
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    var start = null, dur = 1200;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { countUp(en.target); io2.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(c){ io2.observe(c); });
+  } else {
+    counters.forEach(function(c){ c.textContent = fmt(parseInt(c.getAttribute("data-count"), 10)); });
+  }
+
+  /* Tombol paket: isi pilihan paket di formulir */
+  document.querySelectorAll("[data-paket]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sel = document.getElementById("paket");
+      var name = btn.getAttribute("data-paket");
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value.indexOf(name) === 0) { sel.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  /* Formulir cek akun -> WhatsApp */
+  var form = document.getElementById("cekForm");
+  function setErr(input, errId, bad){
+    input.classList.toggle("err", bad);
+    document.getElementById(errId).classList.toggle("show", bad);
+    return !bad;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nama = document.getElementById("namaUsaha");
+    var link = document.getElementById("linkMedsos");
+    var target = document.getElementById("target");
+    var paket = document.getElementById("paket");
+
+    var linkVal = link.value.trim();
+    var linkOk = linkVal.length > 3 && /[.\/]/.test(linkVal);
+
+    var ok = true;
+    ok = setErr(nama, "errNama", nama.value.trim().length < 2) && ok;
+    ok = setErr(link, "errLink", !linkOk) && ok;
+    ok = setErr(target, "errTarget", !target.value) && ok;
+    if (!ok) {
+      var firstBad = form.querySelector(".err");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var lines = [
+      "Halo Lajukan, saya mau cek akun gratis.",
+      "",
+      "Nama usaha: " + nama.value.trim(),
+      "Link media sosial: " + linkVal,
+      "Target utama: " + target.value
+    ];
+    if (paket.value) lines.push("Paket yang dilirik: " + paket.value);
+
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+    document.getElementById("sentBox").classList.add("show");
+    window.open(url, "_blank", "noopener");
+  });
+
+  var errMap = { namaUsaha: "errNama", linkMedsos: "errLink", target: "errTarget" };
+  Object.keys(errMap).forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", function(){
+      el.classList.remove("err");
+      document.getElementById(errMap[id]).classList.remove("show");
+    });
+  });
+})();
+</script>
+</body>
+</html>
